@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currículo – Liliana de Almeida</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-escuro: #2A3F2D;
+    --verde-medio: #3B5940;
+    --verde-claro: #7D9B76;
+    --bege-escuro: #C9B99A;
+    --bege: #F0E8D6;
+    --bege-claro: #FAF6EE;
+    --terracota: #A0673A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #E8DFD0;
+    min-height: 100vh;
+  }
+
+  /* ─── WRAPPER ──────────────────────────────── */
+  .page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--bege-claro);
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    box-shadow: 0 20px 60px rgba(30,43,31,0.2);
+  }
+
+  /* ─── SIDEBAR ───────────────────────────────── */
+  .sidebar {
+    background: var(--bege);
+    border-right: 1px solid rgba(201,185,154,0.5);
+    padding: 48px 28px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(42,63,45,0.04);
+    pointer-events: none;
+  }
+  .sidebar::after {
+    content: '';
+    position: absolute;
+    bottom: 60px; left: -80px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(42,63,45,0.03);
+    pointer-events: none;
+  }
+
+  .botanical {
+    position: absolute;
+    bottom: 200px; right: -10px;
+    opacity: 0.12;
+    width: 110px;
+  }
+
+  /* Nome na sidebar */
+  .sidebar-name { position: relative; z-index: 1; }
+  .sidebar-name .first {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 400;
+    color: var(--verde-medio);
+    letter-spacing: 0.03em; line-height: 1.1;
+    display: block;
+  }
+  .sidebar-name .last {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--verde-escuro);
+    letter-spacing: 0.03em; line-height: 1.1;
+    display: block;
+  }
+  .sidebar-name .title {
+    margin-top: 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 9.5px; font-weight: 500;
+    color: var(--terracota);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: block;
+  }
+  .name-divider {
+    width: 36px; height: 1.5px;
+    background: var(--terracota);
+    margin-top: 12px;
+  }
+
+  /* Seções sidebar */
+  .s-section { position: relative; z-index: 1; }
+  .s-section-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 8.5px; font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--verde-escuro);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(42,63,45,0.2);
+  }
+
+  /* Contato */
+  .contact-item {
+    display: flex; align-items: flex-start;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .contact-icon {
+    width: 14px; height: 14px;
+    flex-shrink: 0; margin-top: 2px;
+    fill: var(--verde-medio);
+  }
+  .contact-text {
+    font-size: 12px; color: var(--texto-escuro, #2A3A2B);
+    line-height: 1.5; font-weight: 300;
+  }
+  .contact-text a { color: var(--verde-medio); text-decoration: none; border-bottom: 1px solid rgba(59,89,64,0.2); transition: border-color 0.2s; }
+  .contact-text a:hover { border-bottom-color: var(--verde-escuro); }
+
+  /* Skills */
+  .skill-item { margin-bottom: 11px; }
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12.5px; color: var(--verde-escuro);
+    font-weight: 400; margin-bottom: 5px;
+    display: block;
+  }
+  .skill-bar-bg {
+    height: 3px;
+    background: rgba(42,63,45,0.12);
+    border-radius: 2px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-claro), var(--bege-escuro));
+    border-radius: 2px;
+  }
+
+  /* Cursos */
+  .curso-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: #5A5040;
+    font-weight: 300; line-height: 1.5;
+    padding-left: 10px;
+    border-left: 2px solid rgba(160,103,58,0.4);
+    margin-bottom: 8px;
+  }
+
+  /* ─── MAIN ───────────────────────────────────── */
+  .main {
+    padding: 48px 40px 44px 36px;
+    display: flex; flex-direction: column;
+    gap: 32px; position: relative;
+  }
+
+  .herb-deco {
+    position: absolute; top: 0; right: 0;
+    opacity: 0.10; width: 90px;
+    pointer-events: none;
+  }
+
+  .main-header {
+    position: relative;
+    padding-bottom: 24px;
+  }
+  .main-header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, var(--verde-escuro), transparent);
+  }
+
+  .chef-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--terracota);
+    margin-bottom: 5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .chef-label::before {
+    content: '';
+    display: inline-block;
+    width: 18px; height: 1px;
+    background: var(--terracota);
+  }
+
+  .main-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px; font-weight: 700;
+    color: var(--verde-escuro);
+    line-height: 1; letter-spacing: -0.01em;
+  }
+  .main-name em {
+    font-style: italic; font-weight: 400;
+    color: var(--verde-medio);
+  }
+
+  .section-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--verde-escuro);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--bege-escuro), transparent);
+  }
+
+  .resumo-text {
+    font-size: 14.5px; color: #3D3028;
+    line-height: 1.75; font-weight: 300;
+    font-style: italic;
+    border-left: 3px solid var(--verde-claro);
+    padding-left: 16px; margin-left: 2px;
+  }
+
+  /* Experiência */
+  .exp-item {
+    margin-bottom: 24px; position: relative;
+    padding-left: 16px;
+  }
+  .exp-item::before {
+    content: ''; position: absolute;
+    left: 0; top: 7px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--terracota);
+  }
+  .exp-item:not(:last-child)::after {
+    content: ''; position: absolute;
+    left: 2.5px; top: 16px;
+    width: 1px; height: calc(100% + 2px);
+    background: linear-gradient(to bottom, var(--bege-escuro), transparent);
+  }
+  .exp-periodo {
+    font-family: 'Jost', sans-serif;
+    font-size: 8.5px; font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracota); margin-bottom: 2px;
+  }
+  .exp-cargo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15.5px; font-weight: 700;
+    color: var(--verde-escuro); line-height: 1.2;
+  }
+  .exp-empresa {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 400;
+    font-style: italic; color: var(--verde-medio);
+    margin-bottom: 7px;
+  }
+  .exp-desc {
+    font-size: 13px; color: #4A4038;
+    line-height: 1.65; font-weight: 300;
+  }
+  .exp-desc li {
+    list-style: none; padding-left: 14px;
+    position: relative; margin-bottom: 2px;
+  }
+  .exp-desc li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--verde-claro); font-size: 10px; top: 3px;
+  }
+  .exp-instagram {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: 4px;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px; color: var(--verde-claro);
+    font-weight: 500; letter-spacing: 0.04em;
+  }
+
+  /* Formação */
+  .formacao-item {
+    display: flex; justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(201,185,154,0.35);
+  }
+  .formacao-item:last-child { border-bottom: none; }
+  .formacao-curso {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 600;
+    color: var(--verde-escuro); margin-bottom: 2px;
+  }
+  .formacao-inst {
+    font-size: 12px; color: #6B5E52; font-weight: 300;
+  }
+  .formacao-ano {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px; font-weight: 500;
+    letter-spacing: 0.14em; color: var(--terracota);
+    white-space: nowrap; margin-top: 2px;
+  }
+
+  .spice-corner {
+    position: absolute; bottom: 28px; right: 28px;
+    opacity: 0.07; width: 110px; pointer-events: none;
+  }
+
+  .page-footer {
+    margin-top: auto; padding-top: 18px;
+    border-top: 1px solid rgba(201,185,154,0.3);
+    font-family: 'Jost', sans-serif;
+    font-size: 8.5px; font-weight: 300;
+    color: #9C907E; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex; justify-content: space-between;
+  }
+
+  /* ─── ANIMAÇÃO ───────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .page { animation: fadeUp 0.6s ease both; }
+
+  /* ═══════════════════════════════════════════════
+     MOBILE — layout coluna única
+  ═══════════════════════════════════════════════ */
+  @media (max-width: 700px) {
+    body { background: #E8DFD0; }
+
+    .page {
+      grid-template-columns: 1fr;
+      max-width: 100%;
+      box-shadow: none;
+    }
+
+    /* Sidebar vira header compacto */
+    .sidebar {
+      padding: 36px 24px 32px;
+      gap: 28px;
+    }
+    .sidebar-name .first,
+    .sidebar-name .last { font-size: 32px; }
+
+    .botanical { display: none; }
+
+    /* Habilidades em grid de 2 colunas */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 20px;
+    }
+
+    /* Main content */
+    .main {
+      padding: 32px 24px 40px;
+      gap: 28px;
+    }
+
+    /* Esconde nome duplicado no main em mobile */
+    .main-header { display: none; }
+
+    .herb-deco { display: none; }
+    .spice-corner { display: none; }
+
+    .main-name { font-size: 28px; }
+    .resumo-text { font-size: 15px; }
+    .exp-cargo { font-size: 16px; }
+    .exp-empresa { font-size: 13.5px; }
+    .exp-desc { font-size: 14px; }
+
+    .formacao-item { flex-direction: column; gap: 4px; }
+    .formacao-ano { margin-top: 4px; }
+
+    .page-footer { flex-direction: column; gap: 4px; }
+  }
+
+  @media print {
+    body { background: none; }
+    .page {
+      box-shadow: none;
+      grid-template-columns: 270px 1fr;
+      max-width: 100%;
+    }
+    .main-header { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ═══ SIDEBAR ══════════════════════════════ -->
+  <aside class="sidebar">
+
+    <svg class="botanical" viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg" fill="var(--verde-escuro)">
+      <ellipse cx="60" cy="40" rx="18" ry="35" transform="rotate(-15 60 40)"/>
+      <ellipse cx="40" cy="80" rx="15" ry="30" transform="rotate(20 40 80)"/>
+      <ellipse cx="78" cy="90" rx="14" ry="28" transform="rotate(-25 78 90)"/>
+      <ellipse cx="50" cy="130" rx="16" ry="32" transform="rotate(10 50 130)"/>
+      <ellipse cx="72" cy="145" rx="12" ry="25" transform="rotate(-30 72 145)"/>
+      <line x1="60" y1="200" x2="60" y2="10" stroke="var(--verde-escuro)" stroke-width="2"/>
+    </svg>
+
+    <div class="sidebar-name">
+      <span class="first">Liliana</span>
+      <span class="last">de Almeida</span>
+      <div class="name-divider"></div>
+      <span class="title">Chef de Cozinha · Cozinha Brasileira</span>
+    </div>
+
+    <div class="s-section">
+      <div class="s-section-title">Contato</div>
+
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span class="contact-text">Distrito de Vermelho<br>Muriaé / MG</span>
+      </div>
+
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="contact-text"><a href="https://wa.me/5521965795350" target="_blank">(21) 96579-5350</a></span>
+      </div>
+
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <span class="contact-text"><a href="https://mail.google.com/mail/?view=cm&to=lilialmeida101@gmail.com" target="_blank">lilialmeida101@gmail.com</a></span>
+      </div>
+
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span class="contact-text"><a href="https://instagram.com/poracasogastrobar" target="_blank">@poracasogastrobar</a></span>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-section-title">Habilidades</div>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <span class="skill-name">Cozinha Brasileira Contemporânea</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Desenvolvimento de Cardápios</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Gestão de Brigada</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Culinária Internacional</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Sommelier · Drinks & Coquetéis</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Gestão de Eventos e Buffets</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Controle de Estoque e Ficha Técnica</span>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-section-title">Cursos Complementares</div>
+      <div class="curso-item">CBSP – Certificação em Salvatagem</div>
+      <div class="curso-item">West Group – Treinamentos Industriais</div>
+      <div class="curso-item">HUET – Helicopter Underwater Escape Training</div>
+      <div class="curso-item">Circuito Serra da Canastra / MG</div>
+    </div>
+
+  </aside>
+
+  <!-- ═══ MAIN ══════════════════════════════════ -->
+  <main class="main">
+
+    <svg class="herb-deco" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" fill="var(--verde-escuro)">
+      <ellipse cx="50" cy="25" rx="14" ry="22" transform="rotate(-10 50 25)"/>
+      <ellipse cx="30" cy="55" rx="12" ry="20" transform="rotate(15 30 55)"/>
+      <ellipse cx="68" cy="60" rx="11" ry="18" transform="rotate(-20 68 60)"/>
+      <ellipse cx="45" cy="88" rx="13" ry="21" transform="rotate(5 45 88)"/>
+      <line x1="50" y1="120" x2="50" y2="5" stroke="var(--verde-escuro)" stroke-width="1.5"/>
+    </svg>
+
+    <header class="main-header">
+      <div class="chef-label">Gastronomia Brasileira</div>
+      <h1 class="main-name"><em>Liliana</em> de Almeida</h1>
+    </header>
+
+    <section>
+      <div class="section-title">Resumo Profissional</div>
+      <p class="resumo-text">
+        Chef de cozinha com trajetória construída entre fogões, gestão e criatividade. Fundadora e chef do Por Acaso Gastrobar — hoje referência no conceito gastrobar em Muriaé/MG —, acumula experiência em desenvolvimento de cardápios, gestão de equipes e organização de eventos especiais. Especialista em cozinha brasileira com domínio de técnicas internacionais, ficha técnica, controle de custos e atendimento de alto padrão.
+      </p>
+    </section>
+
+    <section>
+      <div class="section-title">Experiência Profissional</div>
+
+      <div class="exp-item">
+        <div class="exp-periodo">2024 – Presente</div>
+        <div class="exp-cargo">Chef de Cozinha</div>
+        <div class="exp-empresa">Armazém Caparaó</div>
+        <ul class="exp-desc">
+          <li>Supervisão e gestão de brigada de 6 a 8 profissionais de gastronomia.</li>
+          <li>Desenvolvimento de cardápio, fichas técnicas e controle de estoques.</li>
+          <li>Negociação e relacionamento com fornecedores de alimentos e bebidas.</li>
+          <li>Criação de cardápios específicos para buffets de eventos e comemorações.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-periodo">2021 – 2024</div>
+        <div class="exp-cargo">Chef Executiva & Proprietária</div>
+        <div class="exp-empresa">Por Acaso Gastrobar · Muriaé / MG</div>
+        <ul class="exp-desc">
+          <li>Administração completa do estabelecimento: cardápio, estoque, equipe e finanças.</li>
+          <li>Criação de receitas de drinks artesanais, petiscos e pratos autorais.</li>
+          <li>Supervisão da cozinha, entregas e encomendas especiais.</li>
+          <li>Organização de eventos com música ao vivo, tornando o espaço referência local.</li>
+        </ul>
+        <span class="exp-instagram">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @poracasogastrobar
+        </span>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-periodo">2017 – 2021</div>
+        <div class="exp-cargo">Garçonete</div>
+        <div class="exp-empresa">Hondaribia Restaurante (Venga) · Rio de Janeiro / RJ</div>
+        <ul class="exp-desc">
+          <li>Atendimento de alto padrão nos bairros do Leblon, Ipanema e Copacabana.</li>
+          <li>Recomendação de entradas, pratos, sobremesas, drinks e vinhos com padrões rigorosos de etiqueta.</li>
+          <li>Cobrança e emissão de notas fiscais; experiência em cozinha de tapas espanholas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">Formação</div>
+
+      <div class="formacao-item">
+        <div>
+          <div class="formacao-curso">Técnico em Gastronomia Executiva</div>
+          <div class="formacao-inst">SENAC – Rio de Janeiro / RJ</div>
+        </div>
+        <div class="formacao-ano">Concluído</div>
+      </div>
+
+      <div class="formacao-item">
+        <div>
+          <div class="formacao-curso">Oficinas Culinárias · Cozinha Criativa</div>
+          <div class="formacao-inst">Pousada Charme · Muriaé / MG</div>
+        </div>
+        <div class="formacao-ano">2018</div>
+      </div>
+    </section>
+
+    <svg class="spice-corner" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg" fill="var(--verde-escuro)">
+      <circle cx="30" cy="30" r="8"/>
+      <circle cx="55" cy="20" r="5"/>
+      <circle cx="20" cy="55" r="5"/>
+      <ellipse cx="70" cy="45" rx="4" ry="7" transform="rotate(30 70 45)"/>
+      <ellipse cx="40" cy="75" rx="4" ry="8" transform="rotate(-20 40 75)"/>
+      <ellipse cx="85" cy="70" rx="3" ry="6" transform="rotate(45 85 70)"/>
+      <circle cx="60" cy="90" r="3.5"/>
+      <circle cx="90" cy="50" r="3"/>
+    </svg>
+
+    <div class="page-footer">
+      <span>Liliana de Almeida · Currículo Profissional</span>
+      <span>2025</span>
+    </div>
+
+  </main>
+
+</div>
+</body>
+</html>
